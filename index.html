@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage Hair Accessories</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-crown"></i>
+                <span>Heritage Hair Accessories</span>
+            </div>
+            <nav class="nav">
+                <a href="#home">Home</a>
+                <a href="#products">Products</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Heritage Hair Accessories</h1>
+            <p class="hero-subtitle">Deals in different hair accessories like hair bonnets, scrunchies, floral fabrics and lots more</p>
+            <div class="hero-features">
+                <span class="feature">✨ Easy Wash</span>
+                <span class="feature">💎 Comfortable</span>
+                <span class="feature">🛡️ Durable</span>
+                <span class="feature">💰 Affordable</span>
+            </div>
+            <button class="cta-btn" onclick="scrollToProducts()">
+                Shop Now <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+        <div class="hero-image">
+            <div class="floating-shapes"></div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2 class="section-title">Our Beautiful Collection</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose Us?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-palette"></i>
+                    <h3>Various Colors & Sizes</h3>
+                    <p>Available in different colors and sizes to match your style</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-water"></i>
+                    <h3>Easy Wash</h3>
+                    <p>Machine washable materials for easy maintenance</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Comfortable</h3>
+                    <p>Soft and comfortable materials for all-day wear</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Durable Quality</h3>
+                    <p>High-quality materials that last long</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be displayed here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total: ₦<span id="cartTotal">0</span></strong>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">
+                <i class="fab fa-whatsapp"></i>
+                Order via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Heritage Hair Accessories</h3>
+                    <p>Your one-stop shop for beautiful hair accessories</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fab fa-whatsapp"></i> WhatsApp: +234 706 1117 304</p>
+                    <p><i class="fas fa-envelope"></i> Email: inioluwaagun1905@gmail.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Heritage Hair Accessories. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+<script>
+// Sample product data
+const products = [
+    {
+        id: 1,
+        name: "Silk Hair Bonnet",
+        price: 2500,
+        description: "Luxurious silk hair bonnet for overnight protection. Easy wash, comfortable fit.",
+        image: "fas fa-crown",
+        colors: ["Black", "Pink", "Gold", "Purple"],
+        sizes: ["Small", "Medium", "Large"]
+    },
+    {
+        id: 2,
+        name: "Satin Scrunchies Set",
+        price: 1200,
+        description: "Set of 5 colorful satin scrunchies. Gentle on hair, stylish and durable.",
+        image: "fas fa-circle",
+        colors: ["Mixed Colors", "Pastel", "Bright", "Earth Tones"],
+        sizes: ["One Size"]
+    },
+    {
+        id: 3,
+        name: "Floral Hair Wrap",
+        price: 1800,
+        description: "Beautiful floral pattern hair wrap. Perfect for any occasion, comfortable all-day wear.",
+        image: "fas fa-leaf",
+        colors: ["Rose Print", "Daisy Print", "Tropical", "Vintage"],
+        sizes: ["Regular", "Large"]
+    },
+    {
+        id: 4,
+        name: "Velvet Hair Bonnet",
+        price: 2000,
+        description: "Soft velvet hair bonnet with elastic band. Protects hair while you sleep.",
+        image: "fas fa-gem",
+        colors: ["Navy", "Burgundy", "Emerald", "Chocolate"],
+        sizes: ["Small", "Medium", "Large"]
+    },
+    {
+        id: 5,
+        name: "Hair Headband Set",
+        price: 1500,
+        description: "Pack of 3 stylish headbands. Perfect for workouts or casual wear.",
+        image: "fas fa-band-aid",
+        colors: ["Black Set", "Colorful Set", "Neutral Set"],
+        sizes: ["One Size"]
+    },
+    {
+        id: 6,
+        name: "Boho Hair Scarf",
+        price: 1600,
+        description: "Trendy boho-style hair scarf. Multiple styling options, soft and breathable.",
+        image: "fas fa-feather",
+        colors: ["Bohemian Print", "Paisley", "Geometric", "Abstract"],
+        sizes: ["Regular"]
+    },
+    {
+        id: 7,
+        name: "Pearl Hair Clips",
+        price: 800,
+        description: "Elegant pearl hair clips set. Add Heritageour to any hairstyle.",
+        image: "fas fa-star",
+        colors: ["White Pearl", "Gold", "Silver", "Rose Gold"],
+        sizes: ["One Size"]
+    },
+    {
+        id: 8,
+        name: "Cotton Hair Turban",
+        price: 2200,
+        description: "Absorbent cotton hair turban. Perfect for after shower, quick-dry design.",
+        image: "fas fa-spa",
+        colors: ["White", "Pink", "Blue", "Gray"],
+        sizes: ["Regular", "Large"]
+    },
+    {
+        id: 9,
+        name: "Decorative Hair Pins",
+        price: 600,
+        description: "Set of beautiful decorative hair pins. Add sparkle to your hairstyle.",
+        image: "fas fa-thumbtack",
+        colors: ["Crystal", "Gold Flower", "Silver", "Colored Gems"],
+        sizes: ["One Size"]
+    }
+];
+
+// Cart functionality
+let cart = [];
+let likes = new Set();
+
+// WhatsApp number (replace with actual number)
+const WHATSAPP_NUMBER = "2348123456789"; // Replace with actual WhatsApp number
+
+// Initialize the website
+document.addEventListener('DOMContentLoaded', function() {
+    loadProducts();
+    updateCartCount();
+    
+    // Add scroll effect to header
+    window.addEventListener('scroll', function() {
+        const header = document.querySelector('.header');
+        if (window.scrollY > 100) {
+            header.style.background = 'rgba(102, 126, 234, 0.95)';
+            header.style.backdropFilter = 'blur(10px)';
+        } else {
+            header.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+            header.style.backdropFilter = 'none';
+        }
+    });
+
+    // Add intersection observer for animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.animationPlayState = 'running';
+            }
+        });
+    }, observerOptions);
+
+    // Observe all product cards
+    setTimeout(() => {
+        document.querySelectorAll('.product-card').forEach(card => {
+            observer.observe(card);
+        });
+    }, 100);
+});
+
+// Load products into the grid
+function loadProducts() {
+    const productsGrid = document.getElementById('productsGrid');
+    productsGrid.innerHTML = '';
+
+    products.forEach((product, index) => {
+        const productCard = document.createElement('div');
+        productCard.className = 'product-card';
+        productCard.style.animationDelay = `${index * 0.1}s`;
+        
+        productCard.innerHTML = `
+            <div class="product-image">
+                <i class="${product.image}"></i>
+            </div>
+            <div class="product-info">
+                <h3>${product.name}</h3>
+                <p>${product.description}</p>
+                <div class="product-details">
+                    <small><strong>Colors:</strong> ${product.colors.join(', ')}</small><br>
+                    <small><strong>Sizes:</strong> ${product.sizes.join(', ')}</small>
+                </div>
+            </div>
+            <div class="product-price">₦${product.price.toLocaleString()}</div>
+            <div class="product-actions">
+                <button class="add-to-cart" onclick="addToCart(${product.id})">
+                    <i class="fas fa-shopping-cart"></i>
+                    Add to Cart
+                </button>
+                <button class="like-btn ${likes.has(product.id) ? 'liked' : ''}" onclick="toggleLike(${product.id})">
+                    <i class="fas fa-heart"></i>
+                </button>
+            </div>
+        `;
+
+        productsGrid.appendChild(productCard);
+    });
+}
+
+// Add product to cart
+function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    const existingItem = cart.find(item => item.id === productId);
+
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({
+            ...product,
+            quantity: 1
+        });
+    }
+
+    updateCartUI();
+    showCartAnimation();
+    
+    // Show success animation
+    const button = event.target;
+    const originalText = button.innerHTML;
+    button.innerHTML = '<i class="fas fa-check"></i> Added!';
+    button.style.background = '#27ae60';
+    
+    setTimeout(() => {
+        button.innerHTML = originalText;
+        button.style.background = '';
+    }, 1500);
+}
+
+// Toggle like status
+function toggleLike(productId) {
+    if (likes.has(productId)) {
+        likes.delete(productId);
+    } else {
+        likes.add(productId);
+    }
+    
+    const likeBtn = event.target.closest('.like-btn');
+    likeBtn.classList.toggle('liked');
+    
+    // Add heart animation
+    if (likes.has(productId)) {
+        createHeartAnimation(likeBtn);
+    }
+}
+
+// Create floating heart animation
+function createHeartAnimation(button) {
+    const heart = document.createElement('div');
+    heart.innerHTML = '<i class="fas fa-heart"></i>';
+    heart.style.position = 'absolute';
+    heart.style.color = '#ff4757';
+    heart.style.fontSize = '1.5rem';
+    heart.style.pointerEvents = 'none';
+    heart.style.animation = 'floatUp 1s ease-out forwards';
+    
+    const rect = button.getBoundingClientRect();
+    heart.style.left = rect.left + rect.width/2 + 'px';
+    heart.style.top = rect.top + 'px';
+    heart.style.zIndex = '9999';
+    
+    document.body.appendChild(heart);
+    
+    setTimeout(() => {
+        heart.remove();
+    }, 1000);
+}
+
+// Add CSS for floating heart animation
+const floatUpStyle = document.createElement('style');
+floatUpStyle.textContent = `
+    @keyframes floatUp {
+        0% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        100% {
+            opacity: 0;
+            transform: translateY(-50px) scale(1.5);
+        }
+    }
+`;
+document.head.appendChild(floatUpStyle);
+
+// Update cart UI
+function updateCartUI() {
+    updateCartCount();
+    updateCartItems();
+    updateCartTotal();
+}
+
+// Update cart count
+function updateCartCount() {
+    const cartCount = document.getElementById('cartCount');
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartCount.textContent = totalItems;
+    
+    // Add bounce animation when count changes
+    if (totalItems > 0) {
+        cartCount.style.animation = 'none';
+        setTimeout(() => {
+            cartCount.style.animation = 'bounce 0.6s ease-in-out';
+        }, 10);
+    }
+}
+
+// Update cart items display
+function updateCartItems() {
+    const cartItems = document.getElementById('cartItems');
+    
+    if (cart.length === 0) {
+        cartItems.innerHTML = `
+            <div style="text-align: center; padding: 2rem; color: #666;">
+                <i class="fas fa-shopping-cart" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                <p>Your cart is empty</p>
+                <p style="font-size: 0.9rem;">Add some beautiful accessories!</p>
+            </div>
+        `;
+        return;
+    }
+
+    cartItems.innerHTML = cart.map(item => `
+        <div class="cart-item">
+            <div class="cart-item-image">
+                <i class="${item.image}"></i>
+            </div>
+            <div class="cart-item-info">
+                <h4>${item.name}</h4>
+                <div class="cart-item-price">₦${item.price.toLocaleString()}</div>
+            </div>
+            <div class="quantity-controls">
+                <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <span style="margin: 0 0.5rem; font-weight: bold;">${item.quantity}</span>
+                <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+            <button onclick="removeFromCart(${item.id})" style="background: #ff4757; color: white; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; margin-left: 0.5rem;">
+                <i class="fas fa-trash"></i>
+            </button>
+        </div>
+    `).join('');
+}
+
+// Update cart total
+function updateCartTotal() {
+    const cartTotal = document.getElementById('cartTotal');
+    const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    cartTotal.textContent = total.toLocaleString();
+}
+
+// Update item quantity
+function updateQuantity(productId, change) {
+    const item = cart.find(item => item.id === productId);
+    if (item) {
+        item.quantity += change;
+        if (item.quantity <= 0) {
+            removeFromCart(productId);
+        } else {
+            updateCartUI();
+        }
+    }
+}
+
+// Remove item from cart
+function removeFromCart(productId) {
+    cart = cart.filter(item => item.id !== productId);
+    updateCartUI();
+    
+    // Show removal animation
+    const cartItem = event.target.closest('.cart-item');
+    cartItem.style.animation = 'slideOutRight 0.3s ease-out';
+    setTimeout(() => {
+        updateCartItems();
+    }, 300);
+}
+
+// Add CSS for slide out animation
+const slideOutStyle = document.createElement('style');
+slideOutStyle.textContent = `
+    @keyframes slideOutRight {
+        from {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        to {
+            opacity: 0;
+            transform: translateX(100px);
+        }
+    }
+`;
+document.head.appendChild(slideOutStyle);
+
+// Toggle cart sidebar
+function toggleCart() {
+    const cartSidebar = document.getElementById('cartSidebar');
+    const cartOverlay = document.getElementById('cartOverlay');
+    
+    cartSidebar.classList.toggle('open');
+    cartOverlay.classList.toggle('open');
+    
+    // Prevent body scroll when cart is open
+    if (cartSidebar.classList.contains('open')) {
+        document.body.style.overflow = 'hidden';
+    } else {
+        document.body.style.overflow = '';
+    }
+}
+
+// Show cart animation
+function showCartAnimation() {
+    const cartIcon = document.querySelector('.cart-icon');
+    cartIcon.style.animation = 'none';
+    setTimeout(() => {
+        cartIcon.style.animation = 'bounce 0.6s ease-in-out';
+    }, 10);
+}
+
+// Checkout function
+function checkout() {
+    if (cart.length === 0) {
+        alert('Your cart is empty! Add some items first.');
+        return;
+    }
+
+    // Create WhatsApp message
+    let message = "Hello! I'd like to order the following items:\n\n";
+    
+    cart.forEach((item, index) => {
+        message += `${index + 1}. ${item.name}\n`;
+        message += `   Quantity: ${item.quantity}\n`;
+        message += `   Price: ₦${item.price.toLocaleString()} each\n`;
+        message += `   Subtotal: ₦${(item.price * item.quantity).toLocaleString()}\n\n`;
+    });
+
+    const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    message += `*Total: ₦${total.toLocaleString()}*\n\n`;
+    message += "Please confirm availability and delivery details. Thank you!";
+
+    // Encode message for WhatsApp URL
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+
+    // Show loading state
+    const checkoutBtn = document.querySelector('.checkout-btn');
+    const originalText = checkoutBtn.innerHTML;
+    checkoutBtn.innerHTML = '<div class="loading"></div> Processing...';
+    checkoutBtn.disabled = true;
+
+    // Simulate processing delay
+    setTimeout(() => {
+        // Open WhatsApp
+        window.open(whatsappURL, '_blank');
+        
+        // Reset button
+        checkoutBtn.innerHTML = originalText;
+        checkoutBtn.disabled = false;
+        
+        // Show success message
+        showNotification('Order sent to WhatsApp! 🎉', 'success');
+        
+        // Optionally clear cart after successful order
+        // cart = [];
+        // updateCartUI();
+    }, 1500);
+}
+
+// Show notification
+function showNotification(message, type = 'info') {
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    notification.style.cssText = `
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: ${type === 'success' ? '#27ae60' : '#3498db'};
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        z-index: 10000;
+        animation: slideInRight 0.3s ease-out;
+        max-width: 300px;
+    `;
+    notification.innerHTML = message;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOutRight 0.3s ease-out';
+        setTimeout(() => {
+            notification.remove();
+        }, 300);
+    }, 3000);
+}
+
+// Smooth scroll to products
+function scrollToProducts() {
+    document.getElementById('products').scrollIntoView({
+        behavior: 'smooth'
+    });
+}
+
+// Add smooth scrolling to navigation links
+document.querySelectorAll('.nav a').forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href').substring(1);
+        const targetElement = document.getElementById(targetId);
+        
+        if (targetElement) {
+            targetElement.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+
+// Add parallax effect to hero section
+window.addEventListener('scroll', function() {
+    const scrolled = window.pageYOffset;
+    const heroContent = document.querySelector('.hero-content');
+    const heroImage = document.querySelector('.hero-image');
+    
+    if (heroContent && heroImage) {
+        heroContent.style.transform = `translateY(${scrolled * 0.3}px)`;
+        heroImage.style.transform = `translateY(${scrolled * 0.2}px)`;
+    }
+});
+
+// Add loading animation for products
+function showLoadingProducts() {
+    const productsGrid = document.getElementById('productsGrid');
+    productsGrid.innerHTML = `
+        <div style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+            <div class="loading" style="width: 50px; height: 50px; border-width: 5px; margin: 0 auto 1rem;"></div>
+            <p>Loading beautiful accessories...</p>
+        </div>
+    `;
+}
+
+// Add search functionality (optional enhancement)
+function addSearchFunctionality() {
+    const searchInput = document.createElement('input');
+    searchInput.type = 'text';
+    searchInput.placeholder = 'Search accessories...';
+    searchInput.style.cssText = `
+        padding: 0.8rem 1rem;
+        border: 2px solid #667eea;
+        border-radius: 25px;
+        width: 300px;
+        font-size: 1rem;
+        margin-bottom: 2rem;
+        outline: none;
+        transition: all 0.3s ease;
+    `;
+    
+    searchInput.addEventListener('focus', function() {
+        this.style.boxShadow = '0 0 0 3px rgba(102, 126, 234, 0.2)';
+        this.style.transform = 'scale(1.02)';
+    });
+    
+    searchInput.addEventListener('blur', function() {
+        this.style.boxShadow = 'none';
+        this.style.transform = 'scale(1)';
+    });
+    
+    searchInput.addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase();
+        const filteredProducts = products.filter(product => 
+            product.name.toLowerCase().includes(searchTerm) ||
+            product.description.toLowerCase().includes(searchTerm)
+        );
+        displayFilteredProducts(filteredProducts);
+    });
+    
+    const productsSection = document.querySelector('.products-section .container');
+    const sectionTitle = document.querySelector('.section-title');
+    productsSection.insertBefore(searchInput, sectionTitle.nextSibling);
+}
+
+// Display filtered products
+function displayFilteredProducts(filteredProducts) {
+    const productsGrid = document.getElementById('productsGrid');
+    productsGrid.innerHTML = '';
+
+    if (filteredProducts.length === 0) {
+        productsGrid.innerHTML = `
+            <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: #666;">
+                <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                <p>No products found matching your search.</p>
+                <p style="font-size: 0.9rem;">Try different keywords or browse all products.</p>
+            </div>
+        `;
+        return;
+    }
+
+    filteredProducts.forEach((product, index) => {
+        const productCard = document.createElement('div');
+        productCard.className = 'product-card';
+        productCard.style.animationDelay = `${index * 0.1}s`;
+        
+        productCard.innerHTML = `
+            <div class="product-image">
+                <i class="${product.image}"></i>
+            </div>
+            <div class="product-info">
+                <h3>${product.name}</h3>
+                <p>${product.description}</p>
+                <div class="product-details">
+                    <small><strong>Colors:</strong> ${product.colors.join(', ')}</small><br>
+                    <small><strong>Sizes:</strong> ${product.sizes.join(', ')}</small>
+                </div>
+            </div>
+            <div class="product-price">₦${product.price.toLocaleString()}</div>
+            <div class="product-actions">
+                <button class="add-to-cart" onclick="addToCart(${product.id})">
+                    <i class="fas fa-shopping-cart"></i>
+                    Add to Cart
+                </button>
+                <button class="like-btn ${likes.has(product.id) ? 'liked' : ''}" onclick="toggleLike(${product.id})">
+                    <i class="fas fa-heart"></i>
+                </button>
+            </div>
+        `;
+
+        productsGrid.appendChild(productCard);
+    });
+}
+
+// Initialize search functionality
+// addSearchFunctionality(); // Uncomment to enable search
